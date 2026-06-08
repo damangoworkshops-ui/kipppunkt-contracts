@@ -68,6 +68,29 @@ def test_display_frame_minimal() -> None:
     assert f.phase is SessionPhase.DECISION
 
 
+def test_partner_rejects_unsafe_url() -> None:
+    from kipppunkt_contracts import Partner
+
+    with pytest.raises(ValidationError):
+        Partner(
+            partner_id="X",
+            name="Böse",
+            category="c",
+            region="*",
+            contact_url="javascript:alert(1)",
+            action_type="a",
+        )
+    # http/https werden akzeptiert
+    Partner(
+        partner_id="X",
+        name="Ok",
+        category="c",
+        region="*",
+        contact_url="https://example.org/ok",
+        action_type="a",
+    )
+
+
 def test_schema_export(tmp_path: pathlib.Path) -> None:
     written = export(tmp_path)
     assert len(written) == len(MODELS)

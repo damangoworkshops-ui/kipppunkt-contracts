@@ -7,7 +7,7 @@ auch Nicht-Python-Clients (Web-Frontend/TS) denselben Vertrag nutzen.
 
 from __future__ import annotations
 
-from pydantic import BaseModel, Field
+from pydantic import AnyHttpUrl, BaseModel, Field
 
 from .enums import (
     FreeTextMode,
@@ -81,7 +81,7 @@ class Partner(BaseModel):
     name: str
     category: str
     region: str
-    contact_url: str
+    contact_url: AnyHttpUrl  # nur http/https — verhindert javascript:/data: (Audit XSS)
     action_type: str
     age_fit: list[Profile] = Field(default_factory=list)
     verification_status: str = "to_review"
