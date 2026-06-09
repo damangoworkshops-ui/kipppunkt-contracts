@@ -151,6 +151,15 @@ class DisplayFrame(BaseModel):
     actions: list[str] = Field(default_factory=list)
     audio_cue: str = "ambient"
     caption: str = Field("", description="Untertitel/Barrierefreiheit.")
+    participants: int | None = Field(
+        default=None,
+        ge=0,
+        description=(
+            "Live-Beteiligungszahl der aktuellen Entscheidung (nur in der DECISION-Phase gesetzt). "
+            "Bewusst NUR die Anzahl, NIE die Verteilung — die bleibt bis zum Reveal verborgen "
+            "(Schutz der pluralistischen Ignoranz)."
+        ),
+    )
 
 
 # ---------------------------------------------------------------------------
