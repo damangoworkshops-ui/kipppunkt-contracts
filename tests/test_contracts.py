@@ -66,6 +66,16 @@ def test_vote_requires_token() -> None:
 def test_display_frame_minimal() -> None:
     f = DisplayFrame(phase=SessionPhase.DECISION, scene="threshold", protection=ProtectionState())
     assert f.phase is SessionPhase.DECISION
+    assert f.participants is None  # nur in DECISION-Live-Frames gesetzt, sonst None
+
+
+def test_display_frame_participants_count_only() -> None:
+    # Beteiligungszahl ist additiv, >= 0 und reist verlustfrei durch JSON.
+    f = DisplayFrame(phase=SessionPhase.DECISION, scene="d", protection=ProtectionState(), participants=7)
+    assert f.participants == 7
+    assert DisplayFrame.model_validate_json(f.model_dump_json()).participants == 7
+    with pytest.raises(ValidationError):
+        DisplayFrame(phase=SessionPhase.DECISION, scene="d", protection=ProtectionState(), participants=-1)
 
 
 def test_partner_rejects_unsafe_url() -> None:
