@@ -160,6 +160,15 @@ class DisplayFrame(BaseModel):
             "(Schutz der pluralistischen Ignoranz)."
         ),
     )
+    seconds_remaining: int | None = Field(
+        default=None,
+        ge=0,
+        description=(
+            "Verbleibende Sekunden der aktuellen Entscheidungsphase (nur gesetzt, wenn ein "
+            "Voting-Timer konfiguriert ist und die Phase DECISION ist). Server-berechnet beim "
+            "Frame-Bau; der Client zählt lokal herunter und resynchronisiert mit jedem Frame."
+        ),
+    )
 
 
 # ---------------------------------------------------------------------------

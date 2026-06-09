@@ -78,6 +78,15 @@ def test_display_frame_participants_count_only() -> None:
         DisplayFrame(phase=SessionPhase.DECISION, scene="d", protection=ProtectionState(), participants=-1)
 
 
+def test_display_frame_seconds_remaining() -> None:
+    # Voting-Timer-Restzeit: additiv, >= 0, default None, JSON-stabil.
+    assert DisplayFrame(phase=SessionPhase.DECISION, scene="d", protection=ProtectionState()).seconds_remaining is None
+    f = DisplayFrame(phase=SessionPhase.DECISION, scene="d", protection=ProtectionState(), seconds_remaining=42)
+    assert DisplayFrame.model_validate_json(f.model_dump_json()).seconds_remaining == 42
+    with pytest.raises(ValidationError):
+        DisplayFrame(phase=SessionPhase.DECISION, scene="d", protection=ProtectionState(), seconds_remaining=-1)
+
+
 def test_partner_rejects_unsafe_url() -> None:
     from kipppunkt_contracts import Partner
 
