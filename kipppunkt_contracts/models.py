@@ -124,6 +124,15 @@ class RevealResult(BaseModel):
     actual_prosocial_share: float = Field(0.0, ge=0.0, le=1.0)
     gap: float = 0.0
     note: str = ""
+    sessions: int = Field(
+        default=1,
+        ge=1,
+        description=(
+            "Anzahl Sessions, die in diesen Reveal eingeflossen sind. "
+            "1 = nur die aktuelle Session (kein Backstop). "
+            "> 1 = historische Sessions wurden via Aggregat-Backstop eingeblendet."
+        ),
+    )
 
 
 # ---------------------------------------------------------------------------
