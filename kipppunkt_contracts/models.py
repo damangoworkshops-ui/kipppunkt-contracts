@@ -55,6 +55,7 @@ class Scenario(BaseModel):
     duration_seconds: int = 90
     intensity: Intensity = Intensity.MEDIUM
     trigger_level: int = Field(0, ge=0, le=3)
+    stanton_level: int = Field(0, ge=0, le=10)
     prediction_question: str = "Was glaubst du, was die meisten tun?"
     historical_sources: list[str] = Field(default_factory=list)
     curator_note: str = "Mustervergleich, keine Gleichsetzung."
@@ -176,6 +177,15 @@ class DisplayFrame(BaseModel):
             "Verbleibende Sekunden der aktuellen Entscheidungsphase (nur gesetzt, wenn ein "
             "Voting-Timer konfiguriert ist und die Phase DECISION ist). Server-berechnet beim "
             "Frame-Bau; der Client zählt lokal herunter und resynchronisiert mit jedem Frame."
+        ),
+    )
+    stanton_level: int = Field(
+        0,
+        ge=0,
+        le=10,
+        description=(
+            "Stanton-Skala-Stufe des aktuellen Szenarios (1–10). 0 = kein Auto-Highlight. "
+            "Nur in der AGGREGATION-Phase gesetzt."
         ),
     )
 
